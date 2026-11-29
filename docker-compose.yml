@@ -34,11 +34,34 @@ services:
     environment:
       DB_HOST: postgres
       RABBITMQ_HOST: rabbitmq
+      ML_URL: http://ml-service:8000
     depends_on:
       postgres:
         condition: service_healthy
       rabbitmq:
         condition: service_healthy
+    restart: on-failure
+
+  ml-service:
+    build: ./ml-service
+    image: trilhaia-ml
+    volumes:
+      - modelos:/models
+
+  ml-worker:
+    image: trilhaia-ml
+    pull_policy: never
+    command: ["python", "worker.py"]
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      TREINO_ATRASO_SEGUNDOS: "8"
+    volumes:
+      - modelos:/models
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      ml-service:
+        condition: service_started
     restart: on-failure
 
   gateway:
@@ -61,3 +84,4 @@ services:
 volumes:
   pgdata:
   rabbitdata:
+  modelos:

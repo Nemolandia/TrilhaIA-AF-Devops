@@ -17,3 +17,8 @@ spring:
     password: ${RABBITMQ_PASSWORD:trilhaia}
 trilhaia:
   api-key: ${API_KEY:facens-demo}
+
+  ml:
+    url: ${ML_URL:http://localhost:8000}
+  publicador:
+    intervalo-ms: 3000

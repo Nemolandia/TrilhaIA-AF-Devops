@@ -2,6 +2,7 @@ package br.edu.facens.trilhaia.core;
 
 import br.edu.facens.trilhaia.core.cadastro.application.CadastroRepositorio;
 import br.edu.facens.trilhaia.core.cadastro.application.CadastroService;
+import br.edu.facens.trilhaia.core.competencia.application.*;
 import br.edu.facens.trilhaia.core.treinamento.application.AcompanharTreinamentoService;
 import br.edu.facens.trilhaia.core.treinamento.application.RegistrarSolicitacaoTreinamentoService;
 import br.edu.facens.trilhaia.core.treinamento.application.TreinamentoRepositorio;
@@ -13,6 +14,12 @@ public class UseCasesConfig {
     @Bean
     CadastroService cadastroService(CadastroRepositorio repositorio) {
         return new CadastroService(repositorio);
+    }
+
+    @Bean
+    ClassificacaoService classificacaoService(CadastroService cadastro, ClassificadorCompetencia classificador,
+                                              ClassificacaoRepositorio repositorio) {
+        return new ClassificacaoService(cadastro, classificador, repositorio);
     }
 
     @Bean
