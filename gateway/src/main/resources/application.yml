@@ -1,0 +1,16 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: core
+              uri: ${CORE_URL:http://localhost:8081}
+              predicates:
+                - Path=/api/**
+trilhaia:
+  api-key: ${API_KEY:facens-demo}

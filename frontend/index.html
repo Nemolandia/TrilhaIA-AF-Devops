@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrilhaIA — RF01 e RF05</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>TrilhaIA</h1><p>Cadastro e acompanhamento de treinamentos</p></header>
+<nav>
+  <button data-aba="colaboradores" class="ativa">Colaboradores</button>
+  <button data-aba="cursos">Cursos</button>
+  <button data-aba="treinamentos">Treinamentos</button>
+</nav>
+<main>
+  <section id="colaboradores" class="ativa">
+    <form id="f-colaborador" class="card"><h2>Novo colaborador</h2>
+      <label>Nome</label><input name="nome" required>
+      <label>E-mail</label><input name="email" type="email" required>
+      <label>Cargo</label><input name="cargo">
+      <label>Interesses (separados por vírgula)</label><input name="interesses">
+      <button>Cadastrar</button>
+    </form><div class="card"><table id="t-colaboradores"></table></div>
+  </section>
+  <section id="cursos">
+    <form id="f-curso" class="card"><h2>Novo curso</h2>
+      <label>Título</label><input name="titulo" required>
+      <label>Descrição</label><input name="descricao">
+      <label>Nível</label><select name="nivel"><option>INICIANTE</option><option>INTERMEDIARIO</option><option>AVANCADO</option></select>
+      <label>Carga horária</label><input name="cargaHoraria" type="number" min="1" value="8" required>
+      <button>Cadastrar</button>
+    </form><div class="card"><table id="t-cursos"></table></div>
+  </section>
+  <section id="treinamentos">
+    <form id="f-treinamento" class="card"><h2>Registrar solicitação de treinamento</h2>
+      <label>Quantidade de amostras</label><input name="amostras" type="number" min="100" max="20000" value="2000" required>
+      <button>Registrar solicitação</button>
+    </form>
+    <div class="card"><p>O andamento é atualizado quando o serviço de processamento publica eventos de status.</p><table id="t-treinamentos"></table></div>
+  </section>
+</main>
+<div id="aviso"></div><script src="app.js"></script>
+</body></html>
