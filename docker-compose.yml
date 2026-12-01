@@ -26,7 +26,7 @@ services:
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
       interval: 10s
-      timeout: 5s
+      timeout: 10s
       retries: 20
 
   core-service:
@@ -64,15 +64,30 @@ services:
         condition: service_started
     restart: on-failure
 
+  ia-service:
+    build: ./ia-service
+    environment:
+      CORE_URL: http://core-service:8081
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com}
+      LLM_COMPLETIONS_PATH: ${LLM_COMPLETIONS_PATH:-/v1/chat/completions}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+    depends_on:
+      - core-service
+
   gateway:
     build: ./gateway
     environment:
       CORE_URL: http://core-service:8081
+      IA_URL: http://ia-service:8082
+      ML_URL: http://ml-service:8000
       API_KEY: ${API_KEY:-facens-demo}
     ports:
       - "8080:8080"
     depends_on:
       - core-service
+      - ia-service
+      - ml-service
 
   frontend:
     build: ./frontend
