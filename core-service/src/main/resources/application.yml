@@ -7,6 +7,8 @@ spring:
     url: jdbc:postgresql://${DB_HOST:localhost}:5432/${DB_NAME:trilhaia}
     username: ${DB_USER:trilhaia}
     password: ${DB_PASSWORD:trilhaia}
+    hikari:
+      maximum-pool-size: 20
   jpa:
     hibernate:
       ddl-auto: update
@@ -15,9 +17,14 @@ spring:
     host: ${RABBITMQ_HOST:localhost}
     username: ${RABBITMQ_USER:trilhaia}
     password: ${RABBITMQ_PASSWORD:trilhaia}
+    publisher-confirm-type: simple
+    listener:
+      simple:
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          max-attempts: 3
 trilhaia:
-  api-key: ${API_KEY:facens-demo}
-
   ml:
     url: ${ML_URL:http://localhost:8000}
   publicador:

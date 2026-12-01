@@ -1,16 +1,15 @@
 package br.edu.facens.trilhaia.core;
 
-import br.edu.facens.trilhaia.core.cadastro.application.CadastroRepositorio;
-import br.edu.facens.trilhaia.core.cadastro.application.CadastroService;
+import br.edu.facens.trilhaia.core.cadastro.application.*;
 import br.edu.facens.trilhaia.core.competencia.application.*;
-import br.edu.facens.trilhaia.core.treinamento.application.AcompanharTreinamentoService;
-import br.edu.facens.trilhaia.core.treinamento.application.RegistrarSolicitacaoTreinamentoService;
-import br.edu.facens.trilhaia.core.treinamento.application.TreinamentoRepositorio;
+import br.edu.facens.trilhaia.core.treinamento.application.*;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+/** Liga os casos de uso (Java puro) aos adaptadores. */
 @Configuration
 public class UseCasesConfig {
+
     @Bean
     CadastroService cadastroService(CadastroRepositorio repositorio) {
         return new CadastroService(repositorio);
@@ -23,12 +22,13 @@ public class UseCasesConfig {
     }
 
     @Bean
-    AcompanharTreinamentoService acompanharTreinamentoService(TreinamentoRepositorio repositorio) {
-        return new AcompanharTreinamentoService(repositorio);
+    SolicitarTreinamentoService solicitarTreinamentoService(TreinamentoRepositorio repositorio,
+                                                            PublicadorTreinamento publicador) {
+        return new SolicitarTreinamentoService(repositorio, publicador);
     }
 
     @Bean
-    RegistrarSolicitacaoTreinamentoService registrarSolicitacaoTreinamentoService(TreinamentoRepositorio repositorio) {
-        return new RegistrarSolicitacaoTreinamentoService(repositorio);
+    AcompanharTreinamentoService acompanharTreinamentoService(TreinamentoRepositorio repositorio) {
+        return new AcompanharTreinamentoService(repositorio);
     }
 }
